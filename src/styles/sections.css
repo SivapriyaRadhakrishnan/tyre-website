@@ -20,6 +20,17 @@
 
 .hero__content {
   position: relative;
+  width: min(100%, 1600px);
+  padding-right: var(--gutter);
+  padding-left: var(--gutter);
+}
+
+.hero__content > * {
+  max-width: min(100%, 700px);
+}
+
+.hero__title {
+  width: min(56%, 700px);
 }
 
 .hero__counter {
@@ -78,48 +89,23 @@
 }
 
 .hero__copy {
-  margin-top: 2.2rem;
-  max-width: 33ch;
+  margin-top: 2.5rem;
+  max-width: 39ch;
   font-size: clamp(1.05rem, 1.35vw, 1.32rem);
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.82);
 }
 
 .hero__actions {
-  margin-top: 3rem;
+  margin-top: 2.5rem;
 }
 
-.hero__scroll {
-  position: absolute;
-  left: var(--gutter);
-  bottom: clamp(24px, 5vh, 52px);
+.hero .circle-cta {
+  transition: transform 0.35s var(--ease-out);
 }
 
-.hero__scroll-inner {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.3rem;
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-.mouse-wheel {
-  animation: mouse-wheel 1.8s var(--ease-out) infinite;
-}
-
-@keyframes mouse-wheel {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  70% {
-    transform: translateY(6px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 0;
-  }
+.hero .circle-cta:hover {
+  transform: translateX(4px);
 }
 
 /* ── Sticky stages (Performance, Technology) ───────────────────────────── */
@@ -979,8 +965,12 @@
     padding-top: calc(var(--nav-h) + 4vh);
   }
 
-  .hero__counter {
-    margin-bottom: 1.6rem;
+  .hero__content {
+    padding-top: 2vh;
+  }
+
+  .hero__title {
+    width: 100%;
   }
 
   .hero__copy {
@@ -994,10 +984,6 @@
   .circle-cta__ring {
     width: 60px;
     height: 60px;
-  }
-
-  .hero__scroll {
-    display: none;
   }
 
   .stats {
